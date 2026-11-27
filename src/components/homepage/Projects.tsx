@@ -7,10 +7,8 @@ import { cn } from "@/lib/utils";
 
 const tabs = [
   { id: "all", label: "All Projects" },
-  { id: "ecommerce", label: "E-Commerce" },
-  { id: "webapp", label: "Web Apps" },
-  { id: "dashboard", label: "Dashboards" },
-  { id: "landing", label: "Landing Pages" },
+  { id: "fullstack", label: "Full-Stack" },
+  { id: "frontend", label: "Frontend" },
 ] as const;
 
 type TabId = (typeof tabs)[number]["id"];
@@ -29,78 +27,73 @@ type Project = {
 
 const projects: Project[] = [
   {
-    title: "ShopVerse",
+    title: "FixMate",
     description:
-      "Full-featured e-commerce store with product filtering, cart, checkout and admin panel for managing inventory.",
-    tech: ["Next.js", "MongoDB", "Stripe"],
-    category: "ecommerce",
-    github: "https://github.com/abedhossain/shopverse",
-    live: "https://shopverse.vercel.app",
-    image:
-      "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200&q=80&auto=format&fit=crop",
-    gradient: "from-[#139bfd] to-[#13fdfd]",
+      "Device and home-appliance repair marketplace. Book verified technicians, track each step of the job and pay through Stripe only after the work is done.",
+    tech: ["Next.js", "Better Auth", "Express", "MongoDB", "Stripe"],
+    category: "fullstack",
+    github: "https://github.com/DevAbedHossain/fixmate-client-project",
+    live: "https://fixmate-client-project.vercel.app/",
+    image: "/projects/fixmate.png",
+    gradient: "from-[#2563eb] to-[#38bdf8]",
     featured: true,
   },
   {
-    title: "FoodExpress",
+    title: "StudioSpace",
     description:
-      "Food delivery platform with restaurant listings, live order tracking and a secure payment flow.",
-    tech: ["React", "Node.js", "Express"],
-    category: "ecommerce",
-    github: "https://github.com/abedhossain/foodexpress",
-    live: "https://foodexpress.vercel.app",
-    image:
-      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&q=80&auto=format&fit=crop",
-    gradient: "from-[#ff494a] to-[#fdc448]",
-  },
-  {
-    title: "TaskFlow",
-    description:
-      "Team productivity app with kanban boards, realtime task updates and role-based access control.",
-    tech: ["Next.js", "TypeScript", "Socket.io"],
-    category: "webapp",
-    github: "https://github.com/abedhossain/taskflow",
-    live: "https://taskflow.vercel.app",
-    image:
-      "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=1200&q=80&auto=format&fit=crop",
-    gradient: "from-[#7c3aed] to-[#13fdfd]",
+      "Studio booking platform for recording studios, podcast booths and rehearsal rooms. Browse by category, compare hourly rates and reserve a space in minutes.",
+    tech: ["Next.js", "Better Auth", "Express", "MongoDB", "Swiper"],
+    category: "fullstack",
+    github: "https://github.com/DevAbedHossain/studio-space-project",
+    live: "https://studiospace-fontend.vercel.app/",
+    image: "/projects/studiospace.png",
+    gradient: "from-[#0f172a] to-[#6366f1]",
     featured: true,
   },
   {
-    title: "ChatHub",
+    title: "HireLoop",
     description:
-      "Realtime chat application with private and group rooms, typing indicators and message reactions.",
-    tech: ["MERN", "Socket.io", "JWT"],
-    category: "webapp",
-    github: "https://github.com/abedhossain/chathub",
-    live: "https://chathub.vercel.app",
-    image:
-      "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&q=80&auto=format&fit=crop",
-    gradient: "from-[#139bfd] to-[#7c3aed]",
+      "Job portal that connects job seekers with companies. Search roles by title or location, browse trending positions and manage everything from a dashboard.",
+    tech: ["Next.js", "Better Auth", "Express", "MongoDB", "Stripe"],
+    category: "fullstack",
+    github: "https://github.com/DevAbedHossain/hireloop_client",
+    live: "https://hireloop-client-project.vercel.app/",
+    image: "/projects/hireloop.png",
+    gradient: "from-[#18181b] to-[#6366f1]",
+    featured: true,
   },
   {
-    title: "FitTrack",
+    title: "HERO.IO",
     description:
-      "Fitness dashboard to log workouts, track progress over time and visualise personal bests.",
-    tech: ["React", "Recharts", "Firebase"],
-    category: "dashboard",
-    github: "https://github.com/abedhossain/fittrack",
-    live: "https://fittrack.vercel.app",
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80&auto=format&fit=crop",
-    gradient: "from-[#3eb75e] to-[#13fdfd]",
+      "App store showcase with trending apps, download and review stats, app detail pages and an installation list that keeps track of what you've added.",
+    tech: ["Next.js", "Tailwind CSS", "React Toastify"],
+    category: "frontend",
+    github: "https://github.com/DevAbedHossain/nextjs-apps-project-practice",
+    live: "https://nextjs-apps-project-practice-zeta.vercel.app/",
+    image: "/projects/heroio.png",
+    gradient: "from-[#8b5cf6] to-[#a855f7]",
   },
   {
-    title: "StudioOne",
+    title: "FitLog",
     description:
-      "High-conversion agency landing page with animated sections, pricing tiers and a contact form.",
-    tech: ["Next.js", "Tailwind CSS"],
-    category: "landing",
-    github: "https://github.com/abedhossain/studioone",
-    live: "https://studioone.vercel.app",
-    image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80&auto=format&fit=crop",
-    gradient: "from-[#139bfd] to-[#010a10]",
+      "Dark gym companion with a library of twelve lifts across every muscle group. Add a workout to today's plan, save favourites and watch the week add up.",
+    tech: ["Next.js", "Tailwind CSS", "React Toastify"],
+    category: "frontend",
+    github: "https://github.com/DevAbedHossain/nextjs-a6-fitlog-project",
+    live: "https://nextjs-a6-fitlog-project.vercel.app/",
+    image: "/projects/fitlog.png",
+    gradient: "from-[#0a0a0a] to-[#84cc16]",
+  },
+  {
+    title: "Book Vibe",
+    description:
+      "Book discovery app to browse classics, read the details of each title, keep read and wishlist shelves, and chart pages read with Recharts.",
+    tech: ["Next.js", "DaisyUI", "Recharts"],
+    category: "frontend",
+    github: "https://github.com/DevAbedHossain/nextjs-books-vibes-project-practice",
+    live: "https://nextjs-books-vibes-project-practice.vercel.app/",
+    image: "/projects/bookvibe.png",
+    gradient: "from-[#16a34a] to-[#4ade80]",
   },
 ];
 
@@ -142,7 +135,7 @@ const Projects = () => {
               tab.id === "all"
                 ? projects.length
                 : projects.filter((project) => project.category === tab.id)
-                    .length;
+                  .length;
 
             return (
               <button
@@ -265,7 +258,7 @@ const Projects = () => {
         {/* More link */}
         <div className="mt-12 text-center">
           <a
-            href="https://github.com/"
+            href="https://github.com/DevAbedHossain?tab=repositories"
             target="_blank"
             rel="noopener noreferrer"
             className="text-muted-foreground hover:text-primary inline-flex items-center gap-2 text-sm font-medium transition-colors duration-300"

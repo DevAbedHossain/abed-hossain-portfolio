@@ -44,13 +44,13 @@ const AboutMe = () => {
                 backgroundImage:
                   "radial-gradient(currentColor 1.5px, transparent 1.5px)",
                 backgroundSize: "16px 16px",
-                color: "#139bfd",
+                color: "#6366f1",
               }}
             />
 
             {/* Gradient glow frame */}
             <div
-              className="from-primary via-[#13fdfd] to-[#ff014f] absolute -inset-1.5 rounded-[2rem] bg-gradient-to-br opacity-60 blur-md"
+              className="from-primary via-[#a855f7] to-[#ec4899] absolute -inset-1.5 rounded-[2rem] bg-gradient-to-br opacity-60 blur-md"
               aria-hidden="true"
             />
 

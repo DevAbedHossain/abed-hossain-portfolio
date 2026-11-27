@@ -46,7 +46,7 @@ const skills: {
     name: "Responsive Design",
     category: "design",
     level: 95,
-    color: "#139bfd",
+    color: "#6366f1",
   },
 
   // CMS & SEO
@@ -57,7 +57,7 @@ const skills: {
     name: "Technical SEO",
     category: "growth",
     level: 80,
-    color: "#fdc448",
+    color: "#f59e0b",
   },
 ];
 
@@ -182,7 +182,7 @@ const Skills = () => {
                 </div>
                 <div className="bg-muted h-1.5 overflow-hidden rounded-full">
                   <div
-                    className="from-primary to-[#13fdfd] h-full rounded-full bg-gradient-to-r transition-all duration-700"
+                    className="from-primary to-[#a855f7] h-full rounded-full bg-gradient-to-r transition-all duration-700"
                     style={{ width: `${skill.level}%` }}
                   />
                 </div>

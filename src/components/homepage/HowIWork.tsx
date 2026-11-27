@@ -86,7 +86,7 @@ const HowIWork = () => {
 
                 {/* Icon */}
                 <div className="relative">
-                  <span className="from-primary to-[#13fdfd] text-primary-foreground ring-border inline-flex size-12 items-center justify-center rounded-xl bg-gradient-to-tr shadow-md ring-1 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+                  <span className="from-primary to-[#a855f7] text-primary-foreground ring-border inline-flex size-12 items-center justify-center rounded-xl bg-gradient-to-tr shadow-md ring-1 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
                     <Icon className="size-6" />
                   </span>
                 </div>

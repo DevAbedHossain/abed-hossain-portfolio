@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ArrowRight, Download, MapPin, Sparkles } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
+import Link from "next/link";
 
 const roles = [
   "MERN Stack Developer",
@@ -11,6 +12,7 @@ const roles = [
   "Backend Developer",
   "Problem Solver",
   "WordPress Expert",
+  "SEO Optimization",
 ];
 
 const stats = [
@@ -76,8 +78,8 @@ const Hero = () => {
         className="pointer-events-none absolute inset-0 -z-10"
         aria-hidden="true"
       >
-        <div className="bg-primary/20 absolute -top-32 right-0 size-[500px] rounded-full blur-[140px] dark:bg-[#139bfd]/25" />
-        <div className="bg-[#13fdfd]/15 absolute top-1/2 -left-40 size-[400px] rounded-full blur-[130px]" />
+        <div className="bg-primary/20 absolute -top-32 right-0 size-[500px] rounded-full blur-[140px] dark:bg-[#6366f1]/25" />
+        <div className="bg-[#a855f7]/15 absolute top-1/2 -left-40 size-[400px] rounded-full blur-[130px]" />
       </div>
 
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-24">
@@ -122,10 +124,12 @@ const Hero = () => {
 
           {/* CTA buttons */}
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button size="lg" className="h-11 gap-2 rounded-xl px-6">
-              Hire Me
-              <ArrowRight />
-            </Button>
+            <Link href="/#contact">
+              <Button size="lg" className="h-11 gap-2 cursor-pointer rounded-xl px-6">
+                Hire Me
+                <ArrowRight />
+              </Button>
+            </Link>
             <a
               href="/cv.pdf"
               download
@@ -172,7 +176,7 @@ const Hero = () => {
         <div className="order-1 flex justify-center lg:order-2 lg:justify-end">
           <div className="relative">
             {/* Gradient glow frame */}
-            <div className="from-primary via-[#13fdfd] to-[#ff014f] absolute -inset-1.5 rounded-[2rem] bg-gradient-to-tr opacity-70 blur-md" />
+            <div className="from-primary via-[#a855f7] to-[#ec4899] absolute -inset-1.5 rounded-[2rem] bg-gradient-to-tr opacity-70 blur-md" />
             <div className="relative overflow-hidden rounded-[1.75rem] border border-border/40 bg-card">
               <Image
                 src="/abed-hossain.png"

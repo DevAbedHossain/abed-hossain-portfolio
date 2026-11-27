@@ -22,7 +22,7 @@ const contactCards = [
     hint: "For detailed project briefs",
     href: `mailto:${EMAIL}`,
     icon: Mail,
-    color: "#139bfd",
+    color: "#6366f1",
     external: false,
   },
   {
@@ -31,7 +31,7 @@ const contactCards = [
     hint: "Working worldwide, remotely",
     href: "https://maps.google.com/?q=Dhaka,Bangladesh",
     icon: MapPin,
-    color: "#ff494a",
+    color: "#f43f5e",
     external: true,
   },
 ];
@@ -67,7 +67,7 @@ const Contact = () => {
         aria-hidden="true"
       >
         <div className="bg-primary/10 absolute top-1/3 -right-40 size-[420px] rounded-full blur-[140px]" />
-        <div className="bg-[#13fdfd]/10 absolute -bottom-32 -left-32 size-[380px] rounded-full blur-[130px]" />
+        <div className="bg-[#a855f7]/10 absolute -bottom-32 -left-32 size-[380px] rounded-full blur-[130px]" />
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -12,7 +12,7 @@ const posts = [
     readTime: "7 min read",
     image:
       "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1200&q=80&auto=format&fit=crop",
-    categoryColor: "#139bfd",
+    categoryColor: "#6366f1",
   },
   {
     slug: "mongodb-aggregation-pipelines",
@@ -24,7 +24,7 @@ const posts = [
     readTime: "9 min read",
     image:
       "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&q=80&auto=format&fit=crop",
-    categoryColor: "#3eb75e",
+    categoryColor: "#10b981",
   },
   {
     slug: "seo-for-developers",
@@ -36,7 +36,7 @@ const posts = [
     readTime: "6 min read",
     image:
       "https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=1200&q=80&auto=format&fit=crop",
-    categoryColor: "#ff494a",
+    categoryColor: "#f43f5e",
   },
 ];
 

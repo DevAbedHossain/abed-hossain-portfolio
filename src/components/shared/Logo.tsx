@@ -23,9 +23,9 @@ const Logo = () => {
             y2="44"
             gradientUnits="userSpaceOnUse"
           >
-            <stop offset="0%" stopColor="#13FDFD" />
-            <stop offset="60%" stopColor="#139BFD" />
-            <stop offset="100%" stopColor="#FF014F" />
+            <stop offset="0%" stopColor="#6366F1" />
+            <stop offset="60%" stopColor="#A855F7" />
+            <stop offset="100%" stopColor="#EC4899" />
           </linearGradient>
         </defs>
 
@@ -36,7 +36,7 @@ const Logo = () => {
           width="42"
           height="42"
           rx="12"
-          fill="#010A10"
+          fill="#0F172A"
           stroke="url(#logo-gradient)"
           strokeWidth="2"
         />

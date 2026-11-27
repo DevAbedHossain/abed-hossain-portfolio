@@ -15,7 +15,7 @@ const testimonials: Testimonial[] = [
     quote:
       "Abed turned our rough idea into a store our customers love. The checkout flow he built lifted our conversion rate by 40% in the first month.",
     rating: 5,
-    color: "#f24e1e",
+    color: "#6366f1",
   },
   {
     name: "Daniel Okonkwo",
@@ -23,7 +23,7 @@ const testimonials: Testimonial[] = [
     quote:
       "Rare combination of design sense and solid backend skills. He shipped our dashboard API ahead of schedule and stayed to polish the details.",
     rating: 5,
-    color: "#139bfd",
+    color: "#10b981",
   },
   {
     name: "Marta Nowak",
@@ -31,7 +31,7 @@ const testimonials: Testimonial[] = [
     quote:
       "Exactly what my studio needed — a fast, elegant site that I can update myself. Abed even taught me how to use it beforehand.",
     rating: 4,
-    color: "#a855f7",
+    color: "#8b5cf6",
   },
   {
     name: "James Carter",
@@ -39,7 +39,7 @@ const testimonials: Testimonial[] = [
     quote:
       "Our Next.js app was a mess of legacy code. Abed refactored it without a single hour of downtime and cut the load time in half.",
     rating: 5,
-    color: "#13fdfd",
+    color: "#0ea5e9",
   },
   {
     name: "Priya Sharma",
@@ -47,7 +47,7 @@ const testimonials: Testimonial[] = [
     quote:
       "He rebuilt our site with SEO baked in from day one. Organic traffic doubled within three months — the numbers speak for themselves.",
     rating: 5,
-    color: "#ff494a",
+    color: "#f43f5e",
   },
   {
     name: "Andrei Popescu",
@@ -55,7 +55,7 @@ const testimonials: Testimonial[] = [
     quote:
       "Communication on point from kickoff to launch. Mocks, revisions, delivery — everything happened exactly when he said it would.",
     rating: 4,
-    color: "#fdc448",
+    color: "#f59e0b",
   },
 ];
 
@@ -70,7 +70,7 @@ const TestimonialCard = ({ testimonial }: { testimonial: Testimonial }) => (
           key={i}
           className={
             i < testimonial.rating
-              ? "fill-[#fdc448] text-[#fdc448] size-4"
+              ? "fill-[#f59e0b] text-[#f59e0b] size-4"
               : "text-muted-foreground/30 size-4 fill-current"
           }
           aria-hidden="true"
