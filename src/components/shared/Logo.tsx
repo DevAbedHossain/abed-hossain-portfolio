@@ -15,7 +15,7 @@ const Logo = ({ className }: { className?: string }) => {
         {"<AH/>"}
       </span>
       <span className="text-lg font-bold tracking-tight">
-        Abed Hossain<span className="text-primary">.</span>dev
+        Abed Hossain
       </span>
     </Link>
   );
