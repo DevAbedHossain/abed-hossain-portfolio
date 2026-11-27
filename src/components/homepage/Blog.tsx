@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowRight, Calendar, Clock3 } from "lucide-react";
+import SectionHeading from "@/components/shared/SectionHeading";
 
 const posts = [
   {
@@ -42,56 +43,42 @@ const posts = [
 
 const Blog = () => {
   return (
-    <section id="blog" className="py-16 lg:py-24">
+    <section id="blog" className="bg-muted/40 border-y border-border py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section heading */}
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="theme-gradient text-sm font-bold uppercase tracking-widest">
-            Blog &amp; Insights
-          </span>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-            From <span className="theme-gradient">My Blog</span>
-          </h2>
-          <p className="text-muted-foreground mt-4 text-base leading-relaxed sm:text-lg">
-            Thoughts, tutorials and lessons learned while building for the web
-            — written for developers who like practical over theoretical.
-          </p>
-        </div>
+        <SectionHeading
+          label="blog"
+          title={
+            <>
+              Latest <span className="text-gradient">Articles</span>
+            </>
+          }
+          description="Thoughts, tutorials and lessons learned while building for the web — practical over theoretical."
+        />
 
-        {/* Posts */}
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
           {posts.map((post) => (
             <article
               key={post.slug}
-              className="group bg-card relative flex flex-col overflow-hidden rounded-2xl border border-border shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10"
+              className="group card-surface card-hover relative flex flex-col overflow-hidden"
             >
-              {/* Cover image */}
-              <div className="relative h-44 overflow-hidden sm:h-48">
+              <div className="relative aspect-[16/9] overflow-hidden border-b border-border">
                 <Image
                   src={post.image}
                   alt={post.title}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-                {/* Readability gradient */}
-                <div
-                  className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"
-                  aria-hidden="true"
-                />
-                {/* Category badge */}
                 <span
-                  className="absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-semibold text-white shadow-sm"
+                  className="absolute top-3 left-3 rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-white shadow-md"
                   style={{ backgroundColor: post.categoryColor }}
                 >
                   {post.category}
                 </span>
               </div>
 
-              {/* Body */}
               <div className="flex flex-1 flex-col p-5">
-                {/* Meta */}
-                <div className="text-muted-foreground flex items-center gap-4 text-xs">
+                <div className="text-muted-foreground flex items-center gap-4 font-mono text-[11px]">
                   <span className="inline-flex items-center gap-1.5">
                     <Calendar className="size-3.5" />
                     {post.date}
@@ -102,52 +89,40 @@ const Blog = () => {
                   </span>
                 </div>
 
-                <h3 className="group-hover:text-primary mt-3 line-clamp-2 text-lg font-bold transition-colors duration-300">
-                  {post.title}
+                <h3 className="group-hover:text-primary mt-3 text-lg leading-snug font-bold transition-colors duration-300">
+                  <a href="#" className="after:absolute after:inset-0">
+                    {post.title}
+                  </a>
                 </h3>
                 <p className="text-muted-foreground mt-2 line-clamp-3 flex-1 text-sm leading-relaxed">
                   {post.excerpt}
                 </p>
 
-                {/* Footer — author + read more */}
-                <div className="mt-5 flex items-center justify-between border-t border-border/60 pt-4">
+                <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
                   <div className="flex items-center gap-2.5">
                     <Image
                       src="/abed-hossain.png"
-                      alt="Abed Hossain"
-                      width={36}
-                      height={36}
-                      className="ring-border size-9 rounded-full object-cover ring-2"
+                      alt=""
+                      width={32}
+                      height={32}
+                      className="size-8 rounded-full object-cover object-top"
                     />
-                    <div>
-                      <p className="text-sm font-semibold">Abed Hossain</p>
-                      <p className="text-muted-foreground text-xs">
-                        Developer
-                      </p>
-                    </div>
+                    <span className="text-sm font-medium">Abed Hossain</span>
                   </div>
-
-                  <a
-                    href="#"
-                    className="text-primary inline-flex items-center gap-1.5 text-sm font-medium transition-colors duration-300 hover:opacity-80"
-                  >
-                    Read More
+                  <span className="text-primary inline-flex items-center gap-1 text-sm font-semibold">
+                    Read
                     <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  </a>
+                  </span>
                 </div>
               </div>
             </article>
           ))}
         </div>
 
-        {/* View all */}
         <div className="mt-12 text-center">
-          <a
-            href="#"
-            className="text-muted-foreground hover:text-primary inline-flex items-center gap-2 text-sm font-medium transition-colors duration-300"
-          >
-            View all posts
-            <ArrowRight className="size-4" />
+          <a href="#" className="btn-secondary">
+            View all articles
+            <ArrowRight />
           </a>
         </div>
       </div>

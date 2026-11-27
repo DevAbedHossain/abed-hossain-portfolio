@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { MapPin, Mail, Send, Clock3 } from "lucide-react";
+import SectionHeading from "@/components/shared/SectionHeading";
 
 const WHATSAPP_NUMBER = "8801625720824"; // wa.me format (no +)
 const EMAIL = "devabedhossain@gmail.com";
@@ -22,7 +23,7 @@ const contactCards = [
     hint: "For detailed project briefs",
     href: `mailto:${EMAIL}`,
     icon: Mail,
-    color: "#6366f1",
+    color: "#059669",
     external: false,
   },
   {
@@ -31,7 +32,7 @@ const contactCards = [
     hint: "Working worldwide, remotely",
     href: "https://maps.google.com/?q=Dhaka,Bangladesh",
     icon: MapPin,
-    color: "#f43f5e",
+    color: "#0891b2",
     external: true,
   },
 ];
@@ -59,77 +60,74 @@ const Contact = () => {
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(mailtoSubject)}&body=${encodeURIComponent(mailtoBody)}`;
   };
 
+  const fieldClass =
+    "w-full rounded-lg border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-all duration-200 placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/15";
+
   return (
-    <section id="contact" className="relative overflow-hidden py-16 lg:py-24">
-      {/* Decorative glow */}
-      <div
-        className="pointer-events-none absolute inset-0 -z-10"
-        aria-hidden="true"
-      >
-        <div className="bg-primary/10 absolute top-1/3 -right-40 size-[420px] rounded-full blur-[140px]" />
-        <div className="bg-[#a855f7]/10 absolute -bottom-32 -left-32 size-[380px] rounded-full blur-[130px]" />
+    <section id="contact" className="relative overflow-hidden py-20 lg:py-28">
+      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <div className="bg-primary/10 absolute -bottom-40 left-1/2 size-[560px] -translate-x-1/2 rounded-full blur-[140px]" />
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* Left — info */}
-          <div>
-            <span className="theme-gradient text-sm font-bold uppercase tracking-widest">
-              Get In Touch
-            </span>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-              Let&apos;s Build Something{" "}
-              <span className="theme-gradient">Great Together</span>
-            </h2>
-            <p className="text-muted-foreground mt-5 max-w-md leading-relaxed">
-              Have a project in mind, a question, or just want to say hi? My
-              inbox is always open — I usually reply within 24 hours.
-            </p>
+        <SectionHeading
+          label="contact"
+          title={
+            <>
+              Let&apos;s Build Something <span className="text-gradient">Great Together</span>
+            </>
+          }
+          description="Have a project in mind, a question, or just want to say hi? My inbox is always open — I usually reply within 24 hours."
+        />
 
-            {/* Response time badge */}
-            <div className="bg-card mt-6 inline-flex items-center gap-2.5 rounded-full border border-border px-4 py-1.5 text-sm text-muted-foreground">
-              <Clock3 className="text-primary size-4" />
-              Typical response time: under 24 hours
-            </div>
-
-            {/* Contact cards */}
-            <div className="mt-8 space-y-4">
-              {contactCards.map(({ label, value, hint, href, icon, color, external }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target={external ? "_blank" : undefined}
-                  rel="noopener noreferrer"
-                  className="group bg-card flex items-center gap-4 rounded-2xl border border-border p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
+        <div className="mt-12 grid gap-8 lg:mt-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
+          {/* Info */}
+          <div className="flex flex-col gap-4">
+            {contactCards.map(({ label, value, hint, href, icon, color, external }) => (
+              <a
+                key={label}
+                href={href}
+                target={external ? "_blank" : undefined}
+                rel="noopener noreferrer"
+                className="group card-surface card-hover flex items-center gap-4 p-4 sm:p-5"
+              >
+                <span
+                  className="flex size-12 shrink-0 items-center justify-center rounded-xl text-white shadow-md transition-transform duration-300 group-hover:scale-110"
+                  style={{ backgroundColor: color }}
                 >
-                  <span
-                    className="flex size-12 shrink-0 items-center justify-center rounded-xl text-white shadow-sm transition-transform duration-300 group-hover:scale-110"
-                    style={{ backgroundColor: color }}
-                  >
-                    {icon === "whatsapp" ? (
-                      <WhatsAppIcon className="size-6" />
-                    ) : (
-                      (() => {
-                        const Icon = icon;
-                        return <Icon className="size-6" />;
-                      })()
-                    )}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-muted-foreground text-xs">{label}</p>
-                    <p className="text-foreground truncate font-semibold">
-                      {value}
-                    </p>
-                    <p className="text-muted-foreground text-xs">{hint}</p>
-                  </div>
-                </a>
-              ))}
+                  {icon === "whatsapp" ? (
+                    <WhatsAppIcon className="size-6" />
+                  ) : (
+                    (() => {
+                      const Icon = icon;
+                      return <Icon className="size-6" />;
+                    })()
+                  )}
+                </span>
+                <div className="min-w-0">
+                  <p className="text-muted-foreground text-xs">{label}</p>
+                  <p className="truncate font-semibold">{value}</p>
+                  <p className="text-muted-foreground text-xs">{hint}</p>
+                </div>
+              </a>
+            ))}
+
+            <div className="card-surface border-primary/30 bg-accent/60 flex items-center gap-3 p-4 sm:p-5">
+              <Clock3 className="text-primary size-5 shrink-0" />
+              <p className="text-sm">
+                <span className="font-semibold">Typical response time:</span>{" "}
+                <span className="text-muted-foreground">under 24 hours</span>
+              </p>
             </div>
           </div>
 
-          {/* Right — form */}
-          <div className="bg-card rounded-3xl border border-border p-6 shadow-sm sm:p-8">
-            <h3 className="text-xl font-bold">Send me a message</h3>
+          {/* Form */}
+          <div className="card-surface p-6 shadow-sm sm:p-8">
+            <div className="flex items-center gap-2 font-mono text-xs">
+              <span className="text-primary">$</span>
+              <span className="text-muted-foreground">send-message --to abed</span>
+            </div>
+            <h3 className="mt-2 text-xl font-bold">Send me a message</h3>
             <p className="text-muted-foreground mt-1 text-sm">
               Fill in the form and your email app will open with the message
               ready to send.
@@ -138,12 +136,8 @@ const Contact = () => {
             <form onSubmit={handleSubmit} className="mt-6 space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label
-                    htmlFor="name"
-                    className="text-foreground mb-2 block text-sm font-medium"
-                  >
-                    Your Name{" "}
-                    <span className="text-destructive">*</span>
+                  <label htmlFor="name" className="mb-2 block text-sm font-medium">
+                    Your Name <span className="text-destructive">*</span>
                   </label>
                   <input
                     id="name"
@@ -152,16 +146,13 @@ const Contact = () => {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="John Doe"
-                    className="bg-background placeholder:text-muted-foreground/60 focus:ring-primary/40 focus:border-primary w-full rounded-xl border border-border px-4 py-3 text-sm outline-none transition-all duration-300 focus:ring-4"
+                    autoComplete="name"
+                    className={fieldClass}
                   />
                 </div>
                 <div>
-                  <label
-                    htmlFor="email"
-                    className="text-foreground mb-2 block text-sm font-medium"
-                  >
-                    Your Email{" "}
-                    <span className="text-destructive">*</span>
+                  <label htmlFor="email" className="mb-2 block text-sm font-medium">
+                    Your Email <span className="text-destructive">*</span>
                   </label>
                   <input
                     id="email"
@@ -170,16 +161,14 @@ const Contact = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="john@example.com"
-                    className="bg-background placeholder:text-muted-foreground/60 focus:ring-primary/40 focus:border-primary w-full rounded-xl border border-border px-4 py-3 text-sm outline-none transition-all duration-300 focus:ring-4"
+                    autoComplete="email"
+                    className={fieldClass}
                   />
                 </div>
               </div>
 
               <div>
-                <label
-                  htmlFor="subject"
-                  className="text-foreground mb-2 block text-sm font-medium"
-                >
+                <label htmlFor="subject" className="mb-2 block text-sm font-medium">
                   Subject
                 </label>
                 <input
@@ -188,15 +177,12 @@ const Contact = () => {
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="Project inquiry"
-                  className="bg-background placeholder:text-muted-foreground/60 focus:ring-primary/40 focus:border-primary w-full rounded-xl border border-border px-4 py-3 text-sm outline-none transition-all duration-300 focus:ring-4"
+                  className={fieldClass}
                 />
               </div>
 
               <div>
-                <label
-                  htmlFor="message"
-                  className="text-foreground mb-2 block text-sm font-medium"
-                >
+                <label htmlFor="message" className="mb-2 block text-sm font-medium">
                   Message <span className="text-destructive">*</span>
                 </label>
                 <textarea
@@ -206,15 +192,12 @@ const Contact = () => {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell me about your project…"
-                  className="bg-background placeholder:text-muted-foreground/60 focus:ring-primary/40 focus:border-primary w-full resize-none rounded-xl border border-border px-4 py-3 text-sm outline-none transition-all duration-300 focus:ring-4"
+                  className={`${fieldClass} resize-none`}
                 />
               </div>
 
-              <button
-                type="submit"
-                className="bg-primary text-primary-foreground hover:bg-primary/85 focus:ring-primary/40 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold shadow-md shadow-primary/25 transition-all duration-300 focus:ring-4 active:scale-[0.98] sm:w-auto sm:px-8"
-              >
-                <Send className="size-4" />
+              <button type="submit" className="btn-primary w-full sm:w-auto sm:px-8">
+                <Send />
                 Send Message
               </button>
             </form>

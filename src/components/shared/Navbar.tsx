@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import Logo from "@/components/shared/Logo";
 import { cn } from "@/lib/utils";
 
@@ -12,7 +11,7 @@ const navLinks = [
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
-  { label: "Testimonials", href: "#testimonials" },
+  { label: "Process", href: "#process" },
   { label: "Blog", href: "#blog" },
   { label: "Contact", href: "#contact" },
 ];
@@ -20,83 +19,73 @@ const navLinks = [
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const [isScrolled, setIsScrolled] = useState(false);
 
-  // Track which section is in view for active-link highlighting
+  // Highlight the link of the section currently in view
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
         }
       },
-      // Narrow horizontal band around the middle of the viewport
-      { rootMargin: "-35% 0px -55% 0px" }
+      { rootMargin: "-40% 0px -55% 0px" }
     );
 
     for (const { href } of navLinks) {
       const section = document.getElementById(href.slice(1));
-      if (section) {
-        observer.observe(section);
-      }
+      if (section) observer.observe(section);
     }
 
     return () => observer.disconnect();
   }, []);
 
-  // Apply the saved or system theme on mount (syncs an external system: <html>)
+  // Solid background + shadow once the page is scrolled
   useEffect(() => {
-    const storedTheme = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const initialTheme =
-      storedTheme === "dark" || storedTheme === "light"
-        ? storedTheme
-        : prefersDark
-          ? "dark"
-          : "light";
-
-    document.documentElement.classList.toggle("dark", initialTheme === "dark");
+    const onScroll = () => setIsScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // The initial theme is applied by the inline script in layout.tsx
   const toggleTheme = () => {
-    const currentTheme = document.documentElement.classList.contains("dark")
-      ? "dark"
-      : "light";
-    const nextTheme = currentTheme === "dark" ? "light" : "dark";
-
-    document.documentElement.classList.toggle("dark", nextTheme === "dark");
-    localStorage.setItem("theme", nextTheme);
+    const isDark = document.documentElement.classList.toggle("dark");
+    try {
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    } catch {
+      // Storage unavailable (private mode) — theme still switches for this visit
+    }
   };
 
   const isActive = (href: string) => href.slice(1) === activeSection;
 
   return (
-    <header className="bg-background/80 sticky top-0 z-50 w-full border-b border-border/60 backdrop-blur-lg">
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Logo */}
+    <header
+      className={cn(
+        "sticky top-0 z-50 w-full border-b transition-all duration-300",
+        isScrolled || isMenuOpen
+          ? "border-border bg-background/80 shadow-sm backdrop-blur-xl"
+          : "border-transparent bg-transparent"
+      )}
+    >
+      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Logo />
 
-        {/* Desktop menu */}
-        <ul className="hidden items-center gap-1 md:flex">
+        {/* Desktop links */}
+        <ul className="hidden items-center gap-1 lg:flex">
           {navLinks.map(({ label, href }) => (
             <li key={href}>
               <Link
                 href={href}
                 className={cn(
-                  "relative rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  "rounded-md px-3 py-2 text-sm font-medium transition-colors duration-200",
                   isActive(href)
-                    ? "text-foreground"
+                    ? "text-primary"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 {label}
-                <span
-                  className={cn(
-                    "bg-foreground absolute inset-x-3 -bottom-px h-0.5 rounded-full transition-all",
-                    isActive(href) ? "opacity-100" : "opacity-0"
-                  )}
-                />
               </Link>
             </li>
           ))}
@@ -104,51 +93,62 @@ const Navbar = () => {
 
         {/* Actions */}
         <div className="flex items-center gap-2">
-          {/* Theme toggle */}
-          {/* Theme toggle — icon switches via CSS based on the .dark class */}
-          <Button
-            variant="outline"
-            size="icon"
+          <button
+            type="button"
             onClick={toggleTheme}
-            aria-label="Toggle theme"
+            aria-label="Toggle dark mode"
+            className="icon-btn"
           >
-            <Moon className="hidden dark:inline-block dark:text-amber-300" />
-            <Sun className="text-primary inline-block dark:hidden" />
-          </Button>
+            <Sun className="hidden dark:block" />
+            <Moon className="dark:hidden" />
+          </button>
 
-          {/* Mobile menu button */}
-          <Button
-            variant="outline"
-            size="icon"
-            className="md:hidden"
+          <Link href="#contact" className="btn-primary hidden h-10 px-4 sm:inline-flex">
+            Hire Me
+          </Link>
+
+          <button
+            type="button"
             onClick={() => setIsMenuOpen((prev) => !prev)}
             aria-label="Toggle menu"
+            aria-expanded={isMenuOpen}
+            className="icon-btn lg:hidden"
           >
-            {isMenuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
-          </Button>
+            {isMenuOpen ? <X /> : <Menu />}
+          </button>
         </div>
       </nav>
 
       {/* Mobile menu */}
       {isMenuOpen && (
-        <div className="border-t border-border/60 md:hidden">
-          <ul className="bg-background/95 space-y-1 px-4 py-3 backdrop-blur-lg">
+        <div className="animate-in fade-in slide-in-from-top-2 border-t border-border lg:hidden">
+          <ul className="mx-auto max-w-7xl space-y-1 px-4 py-4 sm:px-6">
             {navLinks.map(({ label, href }) => (
               <li key={href}>
                 <Link
                   href={href}
                   onClick={() => setIsMenuOpen(false)}
                   className={cn(
-                    "block rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                    "flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition-colors",
                     isActive(href)
-                      ? "bg-muted text-foreground"
+                      ? "bg-accent text-accent-foreground"
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"
                   )}
                 >
+                  <span className="text-primary font-mono text-xs">#</span>
                   {label}
                 </Link>
               </li>
             ))}
+            <li className="pt-2 sm:hidden">
+              <Link
+                href="#contact"
+                onClick={() => setIsMenuOpen(false)}
+                className="btn-primary w-full"
+              >
+                Hire Me
+              </Link>
+            </li>
           </ul>
         </div>
       )}

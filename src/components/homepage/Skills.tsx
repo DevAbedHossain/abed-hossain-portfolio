@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Code2, Server, Palette, Globe, LayoutGrid } from "lucide-react";
-import { cn } from "@/lib/utils";
+import SectionHeading from "@/components/shared/SectionHeading";
 
 const categories = [
   { id: "all", label: "All", icon: LayoutGrid },
@@ -61,14 +61,12 @@ const skills: {
   },
 ];
 
+const categoryLabel = (category: string) =>
+  category === "growth" ? "CMS / SEO" : category;
+
 const getInitials = (name: string) => {
-  if (name.includes(" ") && !name.startsWith("UI")) {
-    return name
-      .split(" ")[0]
-      .slice(0, 2)
-      .toUpperCase();
-  }
   if (name.startsWith("UI")) return "UX";
+  if (name.includes(" ")) return name.split(" ")[0].slice(0, 2).toUpperCase();
   return name.slice(0, 2).toUpperCase();
 };
 
@@ -81,24 +79,24 @@ const Skills = () => {
       : skills.filter((skill) => skill.category === activeFilter);
 
   return (
-    <section id="skills" className="py-16 lg:py-24">
+    <section id="skills" className="bg-muted/40 border-y border-border py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section heading */}
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="theme-gradient text-sm font-bold uppercase tracking-widest">
-            My Toolbox
-          </span>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-            Skills &amp; <span className="theme-gradient">Technologies</span>
-          </h2>
-          <p className="text-muted-foreground mt-4 text-base leading-relaxed sm:text-lg">
-            The tools I use every day to design, build and ship reliable web
-            products — filtered by where they fit in my workflow.
-          </p>
-        </div>
+        <SectionHeading
+          label="skills"
+          title={
+            <>
+              Skills &amp; <span className="text-gradient">Technologies</span>
+            </>
+          }
+          description="The tools I use every day to design, build and ship reliable web products."
+        />
 
-        {/* Filter tabs */}
-        <div className="mt-10 flex flex-wrap justify-center gap-2.5">
+        {/* Filters */}
+        <div
+          className="mt-10 flex flex-wrap justify-center gap-2"
+          role="group"
+          aria-label="Filter skills"
+        >
           {categories.map(({ id, label, icon: Icon }) => {
             const count =
               id === "all"
@@ -111,81 +109,54 @@ const Skills = () => {
                 type="button"
                 onClick={() => setActiveFilter(id)}
                 aria-pressed={activeFilter === id}
-                className={cn(
-                  "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-all duration-300 sm:px-5",
-                  activeFilter === id
-                    ? "border-primary bg-primary text-primary-foreground shadow-md shadow-primary/25"
-                    : "bg-card text-muted-foreground hover:border-primary/50 hover:text-primary border-border"
-                )}
+                className="filter-pill"
               >
-                <Icon className="size-4" />
+                <Icon />
                 {label}
-                <span
-                  className={cn(
-                    "rounded-full px-1.5 text-xs tabular-nums",
-                    activeFilter === id
-                      ? "bg-primary-foreground/20"
-                      : "bg-muted text-muted-foreground"
-                  )}
-                >
-                  {count}
-                </span>
+                <span className="font-mono text-[11px] opacity-70">{count}</span>
               </button>
             );
           })}
         </div>
 
         {/* Skill cards */}
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filteredSkills.map((skill) => (
             <article
               key={`${activeFilter}-${skill.name}`}
-              className="group bg-card animate-in fade-in zoom-in-95 relative overflow-hidden rounded-2xl border border-border p-5 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10"
+              className="group card-surface card-hover animate-in fade-in zoom-in-95 p-5 duration-300"
             >
-              {/* Hover glow */}
-              <div
-                className="absolute -top-12 left-1/2 size-36 -translate-x-1/2 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-15"
-                style={{ backgroundColor: skill.color }}
-                aria-hidden="true"
-              />
-
               <div className="flex items-center gap-3.5">
-                {/* Monogram tile — tech brand color */}
                 <span
-                  className="ring-border flex size-11 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold ring-1 transition-transform duration-300 group-hover:scale-110"
-                  style={{
-                    color: skill.color,
-                    backgroundColor: `${skill.color}1f`,
-                  }}
+                  className="flex size-11 shrink-0 items-center justify-center rounded-xl font-mono text-sm font-bold transition-transform duration-300 group-hover:scale-110"
+                  style={{ color: skill.color, backgroundColor: `${skill.color}1f` }}
                   aria-hidden="true"
                 >
                   {getInitials(skill.name)}
                 </span>
-
-                <div className="min-w-0">
-                  <h3 className="truncate font-bold">{skill.name}</h3>
+                <div className="min-w-0 flex-1">
+                  <h3 className="truncate font-semibold">{skill.name}</h3>
                   <p className="text-muted-foreground text-xs capitalize">
-                    {skill.category === "growth"
-                      ? "CMS / SEO"
-                      : skill.category}
+                    {categoryLabel(skill.category)}
                   </p>
                 </div>
+                <span className="text-primary font-mono text-sm font-semibold tabular-nums">
+                  {skill.level}%
+                </span>
               </div>
 
-              {/* Proficiency */}
-              <div className="mt-4">
-                <div className="mb-1.5 flex items-center justify-between text-xs">
-                  <span className="text-muted-foreground">Proficiency</span>
-                  <span className="text-foreground font-semibold tabular-nums">
-                    {skill.level}%
-                  </span>
-                </div>
-                <div className="bg-muted h-1.5 overflow-hidden rounded-full">
-                  <div
-                    className="from-primary to-[#a855f7] h-full rounded-full bg-gradient-to-r transition-all duration-700"
-                    style={{ width: `${skill.level}%` }}
-                  />
-                </div>
+              <div
+                className="bg-muted mt-4 h-1.5 overflow-hidden rounded-full"
+                role="meter"
+                aria-valuenow={skill.level}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label={`${skill.name} proficiency`}
+              >
+                <div
+                  className="from-primary to-accent-2 h-full rounded-full bg-gradient-to-r"
+                  style={{ width: `${skill.level}%` }}
+                />
               </div>
             </article>
           ))}

@@ -7,9 +7,10 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-heading: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-accent-2: var(--accent-2);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -48,92 +49,176 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Light theme — clean zinc neutrals, emerald accent */
 :root {
-  /* Light theme — clean slate neutrals with indigo primary */
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #fafafa;
+  --foreground: #18181b;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #18181b;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #4f46e5;
+  --popover-foreground: #18181b;
+  --primary: #059669;
   --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --accent: #eef2ff;
-  --accent-foreground: #3730a3;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #ecfdf5;
+  --accent-foreground: #065f46;
+  --accent-2: #0891b2;
   --destructive: #dc2626;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #4f46e5;
-  --chart-1: #6366f1;
-  --chart-2: #10b981;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #10b981;
+  --chart-1: #10b981;
+  --chart-2: #06b6d4;
   --chart-3: #f59e0b;
   --chart-4: #ec4899;
-  --chart-5: #0ea5e9;
+  --chart-5: #6366f1;
   --radius: 0.625rem;
   --sidebar: #ffffff;
-  --sidebar-foreground: #0f172a;
-  --sidebar-primary: #4f46e5;
+  --sidebar-foreground: #18181b;
+  --sidebar-primary: #059669;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #eef2ff;
-  --sidebar-accent-foreground: #3730a3;
-  --sidebar-border: #e2e8f0;
-  --sidebar-ring: #4f46e5;
+  --sidebar-accent: #ecfdf5;
+  --sidebar-accent-foreground: #065f46;
+  --sidebar-border: #e4e4e7;
+  --sidebar-ring: #10b981;
 }
 
+/* Dark theme — near-black zinc, mint accent */
 .dark {
-  /* Dark theme — deep slate with vivid indigo */
-  --background: #0b1120;
-  --foreground: #f1f5f9;
-  --card: #121a2b;
-  --card-foreground: #f1f5f9;
-  --popover: #121a2b;
-  --popover-foreground: #f1f5f9;
-  --primary: #6366f1;
-  --primary-foreground: #ffffff;
-  --secondary: #1a2337;
-  --secondary-foreground: #f1f5f9;
-  --muted: #1a2337;
-  --muted-foreground: #94a3b8;
-  --accent: #1a2337;
-  --accent-foreground: #f1f5f9;
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #111113;
+  --card-foreground: #fafafa;
+  --popover: #111113;
+  --popover-foreground: #fafafa;
+  --primary: #34d399;
+  --primary-foreground: #022c22;
+  --secondary: #18181b;
+  --secondary-foreground: #fafafa;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --accent: #10251d;
+  --accent-foreground: #6ee7b7;
+  --accent-2: #22d3ee;
   --destructive: #f87171;
-  --border: #1e2a44;
-  --input: #1e2a44;
-  --ring: #818cf8;
-  --chart-1: #818cf8;
-  --chart-2: #34d399;
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #34d399;
+  --chart-1: #34d399;
+  --chart-2: #22d3ee;
   --chart-3: #fbbf24;
   --chart-4: #f472b6;
-  --chart-5: #38bdf8;
-  --sidebar: #121a2b;
-  --sidebar-foreground: #f1f5f9;
-  --sidebar-primary: #6366f1;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #1a2337;
-  --sidebar-accent-foreground: #f1f5f9;
-  --sidebar-border: #1e2a44;
-  --sidebar-ring: #818cf8;
+  --chart-5: #818cf8;
+  --sidebar: #111113;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #34d399;
+  --sidebar-primary-foreground: #022c22;
+  --sidebar-accent: #10251d;
+  --sidebar-accent-foreground: #6ee7b7;
+  --sidebar-border: #27272a;
+  --sidebar-ring: #34d399;
 }
 
-/* Brand gradient text — indigo → violet → pink
-   use like: <span class="theme-gradient"> */
-.theme-gradient {
-  background-image: linear-gradient(
-    90deg,
-    #6366f1 0%,
-    #a855f7 50%,
-    #ec4899 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+@layer components {
+  /* Emerald → cyan gradient text */
+  .text-gradient {
+    background-image: linear-gradient(90deg, var(--primary), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Faint engineering grid that fades out toward the edges */
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--border) 70%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--border) 70%, transparent) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+
+  /* ---------- 3D buttons ----------
+     A solid "edge" (hard box-shadow) sits under each button: it lifts on hover
+     and presses flat on click. --edge sets the edge colour, --depth its height. */
+  .btn-primary,
+  .btn-secondary,
+  .icon-btn,
+  .filter-pill {
+    --depth: 4px;
+    --edge: color-mix(in oklab, var(--border), var(--foreground) 22%);
+    --lift-shadow: 0 10px 18px -10px rgb(0 0 0 / 0.3);
+    position: relative;
+    transform: translateY(0);
+    box-shadow:
+      0 var(--depth) 0 0 var(--edge),
+      var(--lift-shadow);
+    transition:
+      transform 140ms ease,
+      box-shadow 140ms ease,
+      background-color 200ms ease,
+      border-color 200ms ease,
+      color 200ms ease;
+  }
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .icon-btn:hover,
+  .filter-pill:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 calc(var(--depth) + 2px) 0 0 var(--edge),
+      var(--lift-shadow);
+  }
+  .btn-primary:active,
+  .btn-secondary:active,
+  .icon-btn:active,
+  .filter-pill:active {
+    transform: translateY(var(--depth));
+    box-shadow: 0 0 0 0 var(--edge);
+  }
+
+  .btn-primary {
+    @apply inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold whitespace-nowrap text-primary-foreground select-none hover:bg-primary/92 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring [&_svg]:size-4 [&_svg]:shrink-0;
+    --edge: color-mix(in oklab, var(--primary), #000 38%);
+    --lift-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.28),
+      0 12px 22px -10px color-mix(in oklab, var(--primary) 70%, transparent);
+  }
+
+  .btn-secondary {
+    @apply inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border border-border bg-card px-5 text-sm font-semibold whitespace-nowrap text-foreground select-none hover:border-primary/50 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring [&_svg]:size-4 [&_svg]:shrink-0;
+  }
+
+  .icon-btn {
+    @apply inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border bg-card text-muted-foreground hover:border-primary/50 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring [&_svg]:size-4;
+    --depth: 3px;
+  }
+
+  /* Filter pill used by Skills and Projects */
+  .filter-pill {
+    @apply inline-flex h-9 cursor-pointer items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-medium text-muted-foreground hover:border-primary/50 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground [&_svg]:size-3.5;
+    --depth: 3px;
+  }
+  .filter-pill[aria-pressed="true"] {
+    --edge: color-mix(in oklab, var(--primary), #000 38%);
+  }
+
+  .tech-chip {
+    @apply inline-flex items-center rounded-md border border-border bg-secondary px-2 py-0.5 font-mono text-[11px] font-medium text-muted-foreground;
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-border bg-card;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5;
+  }
 }
 
-/* Infinite marquee for testimonial rows — duplicate the content inside the track */
+/* Infinite marquee — duplicate the content inside the track */
 @keyframes marquee-left {
   from {
     transform: translateX(0);
@@ -151,20 +236,88 @@
   }
 }
 .animate-marquee-left {
-  animation: marquee-left 45s linear infinite;
+  animation: marquee-left 50s linear infinite;
 }
 .animate-marquee-right {
-  animation: marquee-right 52s linear infinite;
+  animation: marquee-right 56s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+  }
+}
+
+
+/* ---------- Site backdrop (see SiteBackground.tsx) ---------- */
+.site-bg {
+  --cx: -999px;
+  --cy: -999px;
+  --dot-gap: 24px;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.site-bg > div {
+  position: absolute;
+  inset: 0;
+}
+/* Soft emerald / cyan glows at the top and bottom corners */
+.site-bg-glow {
+  background:
+    radial-gradient(60% 45% at 15% 0%, color-mix(in oklab, var(--primary) 10%, transparent), transparent 70%),
+    radial-gradient(50% 40% at 100% 100%, color-mix(in oklab, var(--accent-2) 8%, transparent), transparent 70%);
+}
+/* Faint dot grid, fading toward the edges */
+.site-bg-dots {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--foreground) 16%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: var(--dot-gap) var(--dot-gap);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 35%, rgb(0 0 0 / 0.35) 100%);
+}
+.dark .site-bg-dots {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--foreground) 14%, transparent) 1px,
+    transparent 1.5px
+  );
+}
+/* Same grid in the accent colour, revealed only around the cursor */
+.site-bg-spot {
+  background-image:
+    radial-gradient(var(--primary) 1.3px, transparent 1.8px),
+    radial-gradient(
+      220px circle at var(--cx) var(--cy),
+      color-mix(in oklab, var(--primary) 9%, transparent),
+      transparent 70%
+    );
+  background-size:
+    var(--dot-gap) var(--dot-gap),
+    100% 100%;
+  mask-image: radial-gradient(170px circle at var(--cx) var(--cy), #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 100%);
+}
+@media (pointer: coarse) {
+  .site-bg-spot {
+    display: none;
+  }
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    @apply font-sans;
+    scroll-padding-top: 5rem;
+  }
   body {
     @apply bg-background text-foreground;
   }
-  html {
-    @apply font-sans;
+  ::selection {
+    background-color: color-mix(in oklab, var(--primary) 30%, transparent);
   }
 }
